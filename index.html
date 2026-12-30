@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>zelpi. Robot models, live in one call</title>
+<meta name="description" content="Deploy π0.5, GR00T, ACT or your own checkpoint from Zelpi and call it from any robot.">
+<meta name="theme-color" content="#E4E6EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232B2BE6'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body data-theme="light">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="logo" href="#top" data-go="0" aria-label="zelpi. back to top">zelpi<i>.</i></a>
+  <nav aria-label="Primary">
+    <a href="#request" data-go="1">How it works</a>
+    <a href="#models" data-go="5">Models</a>
+    <a href="#deploy" data-go="9">Deploy</a>
+    <a href="#console" data-go="10">Console</a>
+  </nav>
+  <button class="btn small" id="present" type="button">Present</button>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="Introduction">
+    <div class="copy">
+      <h1 data-split>Robot models, live in one call</h1>
+      <p class="lead rise">Deploy π0.5, GR00T, ACT or your own checkpoint from Zelpi. Your robot sends what it sees and gets back its next move.</p>
+      <div class="row rise">
+        <a class="btn" href="#deploy" data-go="9">Deploy a model</a>
+        <a class="btn ghost" href="#request" data-go="1">Follow a request</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="track" id="request" style="--n:4" aria-label="How a request travels">
+    <div class="stage">
+      <article class="slide" data-stop="1">
+        <h2>The robot sends what it sees</h2>
+        <p>Three camera frames, 14 joint values and one plain instruction.</p>
+        <p class="say">“Put the white mug in the black bin.”</p>
+      </article>
+      <article class="slide" data-stop="2">
+        <h2>Zelpi finds the right path</h2>
+        <p>The gateway checks the key, meters the call and passes it to a shared model, your own deployment, or a server you already run.</p>
+        <p class="say mono">POST /v1/act/pi05-yam</p>
+      </article>
+      <article class="slide" data-stop="3">
+        <h2>The model plans ahead</h2>
+        <p>It returns a whole chunk of motion instead of a single step.</p>
+        <p class="big"><b>240</b> ms<small>π0.5 median response in our simulator evaluation</small></p>
+      </article>
+      <article class="slide" data-stop="4">
+        <h2>The arms move</h2>
+        <p>Joint targets stream back to both arms, and the next request leaves before the last motion ends.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="track" id="models" style="--n:4" aria-label="Models">
+    <div class="stage" id="modelstage"></div>
+  </section>
+
+  <section class="deploy" id="deploy" aria-label="Deploy a model">
+    <form class="card" id="deployform">
+      <h2>Deploy from Zelpi</h2>
+      <fieldset>
+        <legend>Model</legend>
+        <div class="opts" id="modelopts"></div>
+      </fieldset>
+      <label class="field hide" id="repofield"><span>Hugging Face checkpoint</span><input id="repo" placeholder="your-team/your-checkpoint" autocomplete="off" spellcheck="false"></label>
+      <fieldset>
+        <legend>Compute</legend>
+        <div class="opts two">
+          <label><input type="radio" name="gpu" value="shared" checked><span><b>Shared</b>Pooled GPU, ready quickly</span></label>
+          <label><input type="radio" name="gpu" value="dedicated"><span><b>Dedicated</b>A GPU kept for your fleet</span></label>
+        </div>
+      </fieldset>
+      <label class="field"><span>Deployment name</span><input id="dname" value="packing-line-1" maxlength="32" autocomplete="off" spellcheck="false"></label>
+      <button class="btn wide" id="godeploy" type="submit">Deploy model</button>
+      <div class="progress" id="progress" role="status" aria-live="polite"></div>
+      <div class="result hide" id="result">
+        <pre id="snippet" tabindex="0"></pre>
+        <button class="btn small" id="copy" type="button">Copy request</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="console" id="console" aria-label="Console preview">
+    <div class="head">
+      <h2>Run the whole fleet from one console</h2>
+      <p>Everything you deploy, every key and every call. This preview uses sample data.</p>
+    </div>
+    <div class="persp"><div class="panel">
+      <div class="tabs" role="tablist" aria-label="Console views">
+        <button role="tab" id="t-dep" aria-controls="v-dep" aria-selected="true">Deployments</button>
+        <button role="tab" id="t-key" aria-controls="v-key" aria-selected="false" tabindex="-1">API keys</button>
+        <button role="tab" id="t-log" aria-controls="v-log" aria-selected="false" tabindex="-1">Live calls</button>
+      </div>
+      <div class="view" role="tabpanel" id="v-dep" aria-labelledby="t-dep"></div>
+      <div class="view" role="tabpanel" id="v-key" aria-labelledby="t-key" hidden></div>
+      <div class="view" role="tabpanel" id="v-log" aria-labelledby="t-log" hidden></div>
+    </div></div>
+  </section>
+
+  <section class="end" id="start" aria-label="Get started">
+    <h2 data-end>Put a model on your robot</h2>
+    <a class="btn invert" href="https://tryzelpi.com/onboarding#pilot">Join the pilot</a>
+    <footer>
+      <span>© 2026 Zelantrix</span>
+      <span>Concept demo. Deployments, keys and calls on this page are simulated. Model results come from Zelpi’s published evaluation: 83 simulator episodes per model.</span>
+    </footer>
+  </section>
+</main>
+
+<div class="deck" id="deck" role="group" aria-label="Presentation controls">
+  <button type="button" id="prev" aria-label="Previous slide">←</button>
+  <span id="where" aria-live="polite"></span>
+  <button type="button" id="next" aria-label="Next slide">→</button>
+  <button type="button" id="exit">Exit</button>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

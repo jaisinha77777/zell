@@ -47,7 +47,7 @@ export function initConsole({ world, onResize }) {
   });
 
   /* deploy form */
-  $('#modelopts').innerHTML = MODELS.map((m, i) => `<label><input type="radio" name="model" value="${i}" ${i ? '' : 'checked'}><span><b>${m.name}</b>${m.latency ? `${m.maker.replace('Action Chunking Transformer', 'Fast and small')}` : 'From Hugging Face'}</span></label>`).join('');
+  $('#modelopts').innerHTML = MODELS.map((m, i) => `<label><input type="radio" name="model" id="model-${m.id}" value="${i}" ${i ? '' : 'checked'}><span><b>${m.name}</b>${m.latency ? `${m.maker.replace('Action Chunking Transformer', 'Fast and small')}` : 'From Hugging Face'}</span></label>`).join('');
   const form = $('#deployform');
   form.addEventListener('change', () => { $('#repofield').classList.toggle('hide', form.model.value !== '3'); });
   let text = '';
